@@ -1,0 +1,133 @@
+Welcome to the FullStactNote wiki!
+자바 응용~전송 계층 코딩 가능
+
+방화벽 : OS에서 제어
+Port: Java에서 제어
+데이터 주고 받기 위해 컴퓨터에서 사용하는 문
+0~65535
+IP address : 네트워크에서 컴퓨터 식별 위해 사용하는 주소체계
+	IPv4, IPv6
+
+
+
+
+
+
+Server	Client
+1. Port 열고 접속자 소켓이 들어오길 대기(=Listening)
+2. 접속자 소켓이 들어오면 접속자 소켓을 저장, 통신 가능 상태로 	1. 임의의 Port 열고, Server에 접속
+
+=>> 회선 확립
+1. ServerSocket ss=new ServerSoket(포트);	//포트는 하나의 인스턴스만 실행 가능
+
+3. Socket client= ss.accept();
+	2. 소켓 생성 – 지정 IP 주소의 컴퓨터에 지정 port로 접속 시도
+Socket s=new Socket(서버ip,서버port);
+
+	
+
+C/S환경의 회선 확립 과정 : 3way hand shaking
+  
+
+
+ 
+서버와 클라이언트의 연결(데이터 주고 받기 불가)
+세션: 컴퓨터끼리 연결
+
+ 
+안보여도 기본 있는 부분 (생략 가능한 기본 생성자)
+super()에서 오류 난다 >생성자의 첫 줄에서만 사용할 수 있으므로
+ 
+부모클래스에서 예외를 쓰면 자식 클래스에서도 똑 같은 예외를 써야한다
+
+ 
+취소 : 방화벽 닫힘
+액세스 허용: 방화벽 열림
+
+
+ 
+이클립스: 서버 실행
+CMD: bin으로 가서 java day1024.TestClient 실행
+ 
+
+ 
+
+
+ 
+30번 자리에 접속 성공한 모습(내 IP: 211.238.142.39)
+
+Inbound : 안으로
+Outbound : 밖으로
+
+
+제어판>방화벽>고급설정>인바운드규칙 > 새 규칙 >특정 포트>연결허용>다음>이름>마침
+ 
+
+
+서버와 클라이언트의 연결(데이터 주고 받기 불가), 데이터 주고 받기(Socket + Stream)
+S
+1. 서버 소켓 생성-실1
+	ServerSocket ss=new ServerSocket(3000);
+2. 접속자 소켓 받기-실3
+	Socket client = ss.accept();
+3. 접속자 소켓에서 출력 스트림 얻기-실4
+	DataOutputStream dos=new DataOutputStream(client.getOutputStream());
+ 
+4. 스트림에 데이터 기록-실5
+	dos.write(int값);
+ 
+
+5. 스트림의 데이터를 목적지로 분출-실6
+	+dos.flush();+
+6. 연결 끊기(Stream, Client, Server)-실8(동시에 끊기)
+	dos.close(); client.close(); ss.close();
+
+1. 소켓 생성-실2
+	Socekt client=new Socket(서버IP,서버PORT);
+2. 소켓에서 읽기 스트림 얻기-실4
+	DataInputStream dis=new DataInputStream(client.getInputStream());
+3. 스트림에 존재하는 데이터 읽기-실7
+	int i=dis.read***();
+		데이터형
+ 
+4. 연결 끊기-실8(동시에 끊기)
+	dis.close(); client.close();, 
+
+ 
+
+
+
+
+
+ 
+> netstat -abo
+
+
+서버에서 메시지 전달
+ 
+
+
+
+
+ 
+부속으로 묶여지는 자르 파일 :JAR file
+실행 할 앱: Runnable JAR File
+ 
+>finish > ok
+ 
+>오른 클릭>연결프로그램> C:\dev\java-14-openjdk-14.0.2-1\bin>java?.exe
+
+실행하기
+ 
+
+
+2. 반디집으로 열어서 > META-INF > MANIFEST.MF 빼내기	//클래스 변경 가능
+3. 메모장에
+call env.bat
+
+java -jar java_filecopy.jar
+를 file_copy.bat으로 저장 > file_copy.bat을 실행 > 실행
+
+
+조별 과제
+LOG : 증적 자료	(증거:남아서 변하지 않음 / 증적 : 계속 누적되어 변화함)
